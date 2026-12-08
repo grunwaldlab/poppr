@@ -9,6 +9,11 @@ BUG FIX
   infinite distances are now kept as `Inf` with a warning, and the warning for
   the usual replacement now reports the value used (reported: @ReneMalenfant,
   #273; fixed: @grunwald with Claude).
+* `psex()` with `method = "single"` now matches a named `G` to populations by
+  name. Before, `G` was matched by position in the population factor, so a
+  vector not in level order gave each population another population's value.
+  A named `G` that leaves out a population or repeats one is now an error
+  (reported: @ReneMalenfant, #272; fixed: @grunwald with Claude).
 * `locus_table()` and the `Hexp` column of `poppr()` no longer drop alleles
   labelled with zeroes (e.g. "0") in haploid and diploid data, where they are
   real alleles. Zero-labelled alleles are still removed from polyploid data,
