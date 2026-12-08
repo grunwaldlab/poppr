@@ -16,6 +16,10 @@ MISC
 * compatibility fix for igraph 2.3: minimum spanning networks of data with a
   single multilocus genotype (e.g. `bruvo.msn()` with a threshold that collapses
   every genotype) no longer throw an error (fixed: @grunwald with Claude).
+* compatibility fix for dplyr 1.2: `mlg.table()` no longer has a fallback for
+  dplyr 0.5.0 and older, which used verbs such as `filter_()` that dplyr has
+  since removed. poppr now requires dplyr >= 0.7.0 (fixed: @grunwald with
+  Claude).
 
 poppr 2.9.8
 ===========
