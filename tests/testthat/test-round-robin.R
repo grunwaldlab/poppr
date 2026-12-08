@@ -316,3 +316,41 @@ test_that("psex is accurate", {
   expect_equal(rzpsex[!nas], pzpsex[!nas])
   expect_equal(rzpsex[!nas], pzpsex2[!nas])
 })
+
+test_that("psex matches named G to populations regardless of order", {
+  # https://github.com/grunwaldlab/poppr/issues/272
+  m <- matrix(
+    rep(c("A", "C", "A", "C"), 2),
+    ncol = 2,
+    dimnames = list(paste0("Ind", 1:4), c("Loc1", "Loc2"))
+  )
+  x <- df2genind(
+    m,
+    ncode = 1,
+    ploidy = 1,
+    pop = factor(c("A", "A", "B", "B"), levels = c("A", "B"))
+  )
+  freq <- matrix(
+    0.5,
+    nrow = 2,
+    ncol = ncol(tab(x)),
+    dimnames = list(c("A", "B"), colnames(tab(x)))
+  )
+  r1 <- psex(x, G = c(A = 1L, B = 10L), freq = freq, method = "single")
+  r2 <- psex(x, G = c(B = 10L, A = 1L), freq = freq, method = "single")
+  expected <- c(rep(0.25, 2), rep(1 - 0.75^10, 2))
+  expect_equivalent(r1, expected)
+  expect_equivalent(r2, expected)
+  expect_error(
+    psex(x, G = c(A = 1L, B = 10L, A = 2L), freq = freq, method = "single"),
+    "more than once"
+  )
+  # A named vector that leaves out a population is an error, not silent NAs
+  x3 <- x
+  pop(x3) <- factor(c("A", "A", "B", "C"))
+  freq3 <- rbind(freq, C = 0.5)
+  expect_error(
+    psex(x3, G = c(A = 1L, B = 10L), freq = freq3, method = "single"),
+    "Missing: C"
+  )
+})
