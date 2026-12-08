@@ -20,6 +20,9 @@ MISC
   dplyr 0.5.0 and older, which used verbs such as `filter_()` that dplyr has
   since removed. poppr now requires dplyr >= 0.7.0 (fixed: @grunwald with
   Claude).
+* poppr no longer imports the deprecated `dplyr::progress_estimated()`, which
+  it stopped using when progress bars moved to {progressr} (fixed: @grunwald
+  with Claude).
 
 poppr 2.9.8
 ===========
