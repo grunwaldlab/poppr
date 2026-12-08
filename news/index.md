@@ -20,6 +20,14 @@
   [@ReneMalenfant](https://github.com/ReneMalenfant),
   [\#272](https://github.com/grunwaldlab/poppr/issues/272); fixed:
   [@grunwald](https://github.com/grunwald) with Claude).
+- [`locus_table()`](../reference/locus_table.md) and the `Hexp` column
+  of [`poppr()`](../reference/poppr.md) no longer drop alleles labelled
+  with zeroes (e.g. “0”) in haploid and diploid data, where they are
+  real alleles. Zero-labelled alleles are still removed from polyploid
+  data, where they mark ambiguous allele dosage (reported:
+  [@ReneMalenfant](https://github.com/ReneMalenfant),
+  [\#271](https://github.com/grunwaldlab/poppr/issues/271); fixed:
+  [@grunwald](https://github.com/grunwald) with Claude).
 
 ### MISC
 

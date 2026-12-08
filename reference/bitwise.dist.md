@@ -141,7 +141,7 @@ x
 # Assess fraction of different alleles
 system.time(xd <- bitwise.dist(x, threads = 1L))
 #>    user  system elapsed 
-#>   0.001   0.000   0.002 
+#>   0.001   0.000   0.001 
 xd
 #>         1      2      3      4      5      6      7      8      9
 #> 2  0.2230                                                        
@@ -157,7 +157,7 @@ xd
 # Calculate Euclidean distance
 system.time(xdt <- bitwise.dist(x, euclidean = TRUE, scale_missing = TRUE, threads = 1L))
 #>    user  system elapsed 
-#>   0.000   0.000   0.001 
+#>   0.001   0.000   0.000 
 xdt
 #>           1        2        3        4        5        6        7        8
 #> 2  23.40940                                                               
