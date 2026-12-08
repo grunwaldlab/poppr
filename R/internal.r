@@ -1402,7 +1402,11 @@ number_missing_locus <- function(x, divisor) {
 }
 
 #==============================================================================#
-# Replace infinite values with the maximum finite value of a distance matrix.
+# Replace infinite values with 10 times the largest positive finite value of a
+# distance matrix. If there is no positive finite value (e.g. every pair of
+# populations shares no alleles), the infinite values are kept, because
+# replacing them with 0 would report complete differentiation as identity
+# (see https://github.com/grunwaldlab/poppr/issues/273).
 #
 # Public functions utilizing this function:
 # nei.dist
@@ -1412,11 +1416,22 @@ number_missing_locus <- function(x, divisor) {
 #==============================================================================#
 
 infinite_vals_replacement <- function(D, warning) {
-  if (warning) {
-    warning("Infinite values detected.")
+  finite_positive <- D[is.finite(D) & D > 0]
+  if (length(finite_positive) == 0L) {
+    if (warning) {
+      warning("Infinite values detected, and no positive finite distance is ",
+              "available to replace them. They have been left as Inf.",
+              call. = FALSE)
+    }
+    return(D)
   }
-  maxval <- max(D[!D == Inf])
-  D[D == Inf] <- maxval * 10
+  replacement <- max(finite_positive) * 10
+  if (warning) {
+    warning(sprintf(paste("Infinite values detected and replaced with %g",
+                          "(10 times the largest finite distance)."),
+                    replacement), call. = FALSE)
+  }
+  D[is.infinite(D)] <- replacement
   return(D)
 }
 
@@ -1690,7 +1705,7 @@ test_zeroes <- function(x) {
 #' @keywords internal
 #'
 #' @importFrom dplyr %>%
-#' @importFrom dplyr arrange_ group_by_ ungroup
+#' @importFrom dplyr ungroup
 #' @importFrom dplyr n
 #' @importFrom rlang "!!"
 mlg_barplot <- function(mlgt, color = FALSE, background = FALSE) {
@@ -1700,85 +1715,46 @@ mlg_barplot <- function(mlgt, color = FALSE, background = FALSE) {
     responseName = "count",
     stringsAsFactors = FALSE
   )
-  use_old_dplyr <- utils::packageVersion("dplyr") <= package_version("0.5.0") |
-    getOption("poppr.old.dplyr")
   # Ensure that the population is a factor
-  if (use_old_dplyr) {
-    mlgt.df <- mlgt.df %>%
-      dplyr::mutate_(
-        .dots = list(Population = ~ factor(Population, unique(Population)))
-      ) %>%
-      dplyr::filter_("count > 0")
-  } else {
-    qPop <- quote(Population)
-    mlgt.df <- mlgt.df %>%
-      dplyr::mutate(Population = factor(!!qPop, unique(!!qPop))) %>%
-      dplyr::filter(!!quote(count > 0))
-  }
+  qPop <- quote(Population)
+  mlgt.df <- mlgt.df %>%
+    dplyr::mutate(Population = factor(!!qPop, unique(!!qPop))) %>%
+    dplyr::filter(!!quote(count > 0))
 
   if (color | background) {
     # summarize with the total counts, and merge with original data
-    if (use_old_dplyr) {
-      mlgt.df <- mlgt.df %>%
-        dplyr::group_by_("MLG") %>%
-        dplyr::summarize_(.dots = list(n = ~ sum(count))) %>%
-        dplyr::full_join(mlgt.df, by = "MLG") %>%
-        dplyr::arrange_(~ dplyr::desc(n)) %>%
-        dplyr::mutate_(.dots = list(MLG = ~ factor(MLG, levels = unique(MLG))))
-    } else {
-      qMLG <- quote(MLG)
-      mlgt.df <- mlgt.df %>%
-        dplyr::group_by(!!qMLG) %>%
-        dplyr::summarize(n = sum(!!quote(count))) %>%
-        dplyr::full_join(mlgt.df, by = "MLG") %>%
-        dplyr::arrange(dplyr::desc(!!quote(n))) %>%
-        dplyr::mutate(MLG = factor(!!qMLG, levels = unique(!!qMLG)))
-    }
+    qMLG <- quote(MLG)
+    mlgt.df <- mlgt.df %>%
+      dplyr::group_by(!!qMLG) %>%
+      dplyr::summarize(n = sum(!!quote(count))) %>%
+      dplyr::full_join(mlgt.df, by = "MLG") %>%
+      dplyr::arrange(dplyr::desc(!!quote(n))) %>%
+      dplyr::mutate(MLG = factor(!!qMLG, levels = unique(!!qMLG)))
 
     the_breaks <- pretty(mlgt.df$n)
   } else {
-    if (use_old_dplyr) {
-      mlgt.df <- mlgt.df %>%
-        dplyr::group_by_("Population") %>%
-        dplyr::do_(~ dplyr::arrange(., dplyr::desc(count)))
-    } else {
-      mlgt.df <- mlgt.df %>%
-        dplyr::group_by(!!quote(Population)) %>%
-        dplyr::arrange(dplyr::desc(!!quote(count)), .by_group = TRUE)
-    }
+    mlgt.df <- mlgt.df %>%
+      dplyr::group_by(!!quote(Population)) %>%
+      dplyr::arrange(dplyr::desc(!!quote(count)), .by_group = TRUE)
 
     the_breaks <- pretty(mlgt.df$count)
   }
-  if (use_old_dplyr) {
-    mlgt.df <- mlgt.df %>%
-      dplyr::ungroup() %>%
-      unique() %>%
-      dplyr::filter_("count > 0") %>%
-      dplyr::mutate_(.dots = list(order = ~ seq(nrow(.)))) %>%
-      dplyr::mutate_(.dots = list(order = ~ factor(order, unique(order))))
-  } else {
-    mlgt.df <- mlgt.df %>%
-      dplyr::ungroup() %>%
-      unique() %>%
-      dplyr::filter(!!quote(count > 0)) %>%
-      dplyr::mutate(order = seq(n())) %>%
-      dplyr::mutate(order = factor(!!quote(order), unique(!!quote(order))))
-  }
+  mlgt.df <- mlgt.df %>%
+    dplyr::ungroup() %>%
+    unique() %>%
+    dplyr::filter(!!quote(count > 0)) %>%
+    dplyr::mutate(order = seq(n())) %>%
+    dplyr::mutate(order = factor(!!quote(order), unique(!!quote(order))))
 
   if (color | background) {
-    if (use_old_dplyr) {
-      mlgt.df <- mlgt.df %>%
-        dplyr::select_(~Population, ~MLG, ~count, ~order, ~n)
-    } else {
-      mlgt.df <- mlgt.df %>%
-        dplyr::select(
-          !!quote(Population),
-          !!quote(MLG),
-          !!quote(count),
-          !!quote(order),
-          !!quote(n)
-        )
-    }
+    mlgt.df <- mlgt.df %>%
+      dplyr::select(
+        !!quote(Population),
+        !!quote(MLG),
+        !!quote(count),
+        !!quote(order),
+        !!quote(n)
+      )
   }
   the_breaks <- the_breaks[the_breaks %% 1 == 0]
   # Conditionals for plotting

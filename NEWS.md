@@ -1,3 +1,29 @@
+poppr (development version)
+===========================
+
+BUG FIX
+-------
+
+* `nei.dist()` no longer returns a distance of 0 between populations that share
+  no alleles when the distance matrix has no positive finite values. These
+  infinite distances are now kept as `Inf` with a warning, and the warning for
+  the usual replacement now reports the value used (reported: @ReneMalenfant,
+  #273; fixed: @grunwald with Claude).
+
+MISC
+----
+
+* compatibility fix for igraph 2.3: minimum spanning networks of data with a
+  single multilocus genotype (e.g. `bruvo.msn()` with a threshold that collapses
+  every genotype) no longer throw an error (fixed: @grunwald with Claude).
+* compatibility fix for dplyr 1.2: `mlg.table()` no longer has a fallback for
+  dplyr 0.5.0 and older, which used verbs such as `filter_()` that dplyr has
+  since removed. poppr now requires dplyr >= 0.7.0 (fixed: @grunwald with
+  Claude).
+* poppr no longer imports the deprecated `dplyr::progress_estimated()`, which
+  it stopped using when progress bars moved to {progressr} (fixed: @grunwald
+  with Claude).
+
 poppr 2.9.8
 ===========
 
