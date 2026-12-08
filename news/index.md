@@ -12,6 +12,14 @@
   [@ReneMalenfant](https://github.com/ReneMalenfant),
   [\#273](https://github.com/grunwaldlab/poppr/issues/273); fixed:
   [@grunwald](https://github.com/grunwald) with Claude).
+- [`psex()`](../reference/psex.md) with `method = "single"` now matches
+  a named `G` to populations by name. Before, `G` was matched by
+  position in the population factor, so a vector not in level order gave
+  each population another population’s value. A named `G` that leaves
+  out a population or repeats one is now an error (reported:
+  [@ReneMalenfant](https://github.com/ReneMalenfant),
+  [\#272](https://github.com/grunwaldlab/poppr/issues/272); fixed:
+  [@grunwald](https://github.com/grunwald) with Claude).
 
 ### MISC
 

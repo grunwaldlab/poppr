@@ -141,7 +141,7 @@ x
 # Assess fraction of different alleles
 system.time(xd <- bitwise.dist(x, threads = 1L))
 #>    user  system elapsed 
-#>   0.002   0.000   0.001 
+#>   0.001   0.000   0.002 
 xd
 #>         1      2      3      4      5      6      7      8      9
 #> 2  0.2230                                                        

@@ -262,11 +262,11 @@ bruvo.msn(nancycats, replen = rep(2, 9), sublist=8:9, vertex.label="inds",
           vertex.label.cex=0.7, vertex.label.dist=0.4)
 
 #> $graph
-#> IGRAPH ffaa9b8 UNW- 19 18 -- 
+#> IGRAPH 1ca3936 UNW- 19 18 -- 
 #> + attr: name (v/c), size (v/n), shape (v/c), pie (v/x), pie.color
 #> | (v/x), color (v/c), label (v/c), weight (e/n), color (e/c), width
 #> | (e/n)
-#> + edges from ffaa9b8 (vertex names):
+#> + edges from 1ca3936 (vertex names):
 #>  [1] N43 --N93  N92 --N112 N94 --N98  N95 --N96  N95 --N97  N98 --N99 
 #>  [7] N98 --N100 N98 --N97  N98 --N111 N100--N108 N93 --N97  N104--N107
 #> [13] N105--N109 N106--N107 N106--N109 N107--N108 N107--N112 N111--N113

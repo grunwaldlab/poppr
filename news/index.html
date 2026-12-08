@@ -41,6 +41,8 @@
 <h3 id="bug-fix-development-version">BUG FIX<a class="anchor" aria-label="anchor" href="#bug-fix-development-version"></a></h3>
 <ul><li>
 <code><a href="../reference/genetic_distance.html">nei.dist()</a></code> no longer returns a distance of 0 between populations that share no alleles when the distance matrix has no positive finite values. These infinite distances are now kept as <code>Inf</code> with a warning, and the warning for the usual replacement now reports the value used (reported: <a href="https://github.com/ReneMalenfant" class="external-link">@ReneMalenfant</a>, <a href="https://github.com/grunwaldlab/poppr/issues/273" class="external-link">#273</a>; fixed: <a href="https://github.com/grunwald" class="external-link">@grunwald</a> with Claude).</li>
+<li>
+<code><a href="../reference/psex.html">psex()</a></code> with <code>method = "single"</code> now matches a named <code>G</code> to populations by name. Before, <code>G</code> was matched by position in the population factor, so a vector not in level order gave each population another population’s value. A named <code>G</code> that leaves out a population or repeats one is now an error (reported: <a href="https://github.com/ReneMalenfant" class="external-link">@ReneMalenfant</a>, <a href="https://github.com/grunwaldlab/poppr/issues/272" class="external-link">#272</a>; fixed: <a href="https://github.com/grunwald" class="external-link">@grunwald</a> with Claude).</li>
 </ul></div>
 <div class="section level3">
 <h3 id="misc-development-version">MISC<a class="anchor" aria-label="anchor" href="#misc-development-version"></a></h3>
