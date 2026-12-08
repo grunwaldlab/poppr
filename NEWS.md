@@ -10,6 +10,13 @@ BUG FIX
   the usual replacement now reports the value used (reported: @ReneMalenfant,
   #273; fixed: @grunwald with Claude).
 
+MISC
+----
+
+* compatibility fix for igraph 2.3: minimum spanning networks of data with a
+  single multilocus genotype (e.g. `bruvo.msn()` with a threshold that collapses
+  every genotype) no longer throw an error (fixed: @grunwald with Claude).
+
 poppr 2.9.8
 ===========
 
