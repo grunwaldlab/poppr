@@ -2756,10 +2756,25 @@ treat_G <- function(G, N, dat, population, method) {
   } else if (length(G) == 1) {
     return(G)
   } else if (!is.null(names(G)) && all(names(G) %in% popNames(dat))) {
+    missing_pops <- setdiff(popNames(dat), names(G))
+    if (length(missing_pops) > 0 || anyDuplicated(names(G))) {
+      stop(
+        "G must have exactly one value for each population. ",
+        if (length(missing_pops) > 0) {
+          paste0("Missing: ", paste(missing_pops, collapse = ", "))
+        } else {
+          "Some populations are named more than once."
+        },
+        call. = FALSE
+      )
+    }
     if (method == "multiple") {
       G <- G[population]
     } else {
-      G <- G[pop(dat)]
+      # Index by name: indexing by the factor would use its integer codes and
+      # assign values to the wrong populations when G is not in level order
+      # (https://github.com/grunwaldlab/poppr/issues/272).
+      G <- G[as.character(pop(dat))]
     }
   } else if (length(G) > 1) {
     stop("G must be a named vector of integers.")
