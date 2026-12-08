@@ -1402,7 +1402,11 @@ number_missing_locus <- function(x, divisor) {
 }
 
 #==============================================================================#
-# Replace infinite values with the maximum finite value of a distance matrix.
+# Replace infinite values with 10 times the largest positive finite value of a
+# distance matrix. If there is no positive finite value (e.g. every pair of
+# populations shares no alleles), the infinite values are kept, because
+# replacing them with 0 would report complete differentiation as identity
+# (see https://github.com/grunwaldlab/poppr/issues/273).
 #
 # Public functions utilizing this function:
 # nei.dist
@@ -1412,11 +1416,22 @@ number_missing_locus <- function(x, divisor) {
 #==============================================================================#
 
 infinite_vals_replacement <- function(D, warning) {
-  if (warning) {
-    warning("Infinite values detected.")
+  finite_positive <- D[is.finite(D) & D > 0]
+  if (length(finite_positive) == 0L) {
+    if (warning) {
+      warning("Infinite values detected, and no positive finite distance is ",
+              "available to replace them. They have been left as Inf.",
+              call. = FALSE)
+    }
+    return(D)
   }
-  maxval <- max(D[!D == Inf])
-  D[D == Inf] <- maxval * 10
+  replacement <- max(finite_positive) * 10
+  if (warning) {
+    warning(sprintf(paste("Infinite values detected and replaced with %g",
+                          "(10 times the largest finite distance)."),
+                    replacement), call. = FALSE)
+  }
+  D[is.infinite(D)] <- replacement
   return(D)
 }
 
