@@ -14,6 +14,11 @@ BUG FIX
   vector not in level order gave each population another population's value.
   A named `G` that leaves out a population or repeats one is now an error
   (reported: @ReneMalenfant, #272; fixed: @grunwald with Claude).
+* `locus_table()` and the `Hexp` column of `poppr()` no longer drop alleles
+  labelled with zeroes (e.g. "0") in haploid and diploid data, where they are
+  real alleles. Zero-labelled alleles are still removed from polyploid data,
+  where they mark ambiguous allele dosage (reported: @ReneMalenfant, #271;
+  fixed: @grunwald with Claude).
 
 MISC
 ----
