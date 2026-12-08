@@ -160,7 +160,10 @@ diss.dist <- function(x, percent = FALSE, mat = FALSE) {
 #'   between-population distance. As Nei's distance is the negative log of 0:1,
 #'   this means that it is very possible to obtain distances of infinity. When
 #'   this happens, infinite values are corrected to be 10 * max(D) where D is
-#'   the distance matrix without infinite values.
+#'   the distance matrix without infinite values. If D contains no positive
+#'   finite values (for example, when no pair of populations shares any
+#'   alleles), no finite replacement can be determined and the infinite values
+#'   are returned unchanged.
 #'
 #' @note Prevosti's distance is identical to \code{\link{diss.dist}}, except
 #'   that \code{\link{diss.dist}} is optimized for a larger number of
