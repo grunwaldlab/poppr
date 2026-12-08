@@ -1248,7 +1248,7 @@ locus_table_pegas <- function(
 ) {
   unique_types <- x[[lev]]
   # Removing any zero-typed alleles that would be present with polyploids.
-  unique_types <- remove_zeroes(unique_types, type)
+  unique_types <- remove_zeroes(unique_types, type, ploidy)
 
   n <- sum(unique_types)
   Simp <- vegan::diversity(unique_types, "simp")
@@ -1281,6 +1281,12 @@ locus_table_pegas <- function(
 # that appear to be zero-length alleles. These alleles are then removed from
 # analysis.
 #
+# Zeroes are only placeholders in polyploid data with ambiguous allele dosage
+# (e.g. a triploid 100/0/0 genotype). In haploid and diploid data, an allele
+# labelled "0" is a real allele, so it is kept
+# (https://github.com/grunwaldlab/poppr/issues/271). A NULL ploidy is treated as
+# polyploid because poppr() passes NULL for polyploid or mixed-ploidy data.
+#
 # Public functions utilizing this function:
 # # none
 #
@@ -1288,7 +1294,10 @@ locus_table_pegas <- function(
 # # locus_table_pegas
 # # get_hexp_from_loci
 #==============================================================================#
-remove_zeroes <- function(unique_types, type) {
+remove_zeroes <- function(unique_types, type, ploidy = NULL) {
+  if (!is.null(ploidy) && all(ploidy <= 2)) {
+    return(unique_types)
+  }
   zero_names <- grep("^0+?$", names(unique_types))
   if (length(zero_names) > 0 & type == "codom") {
     unique_types <- unique_types[-zero_names]
