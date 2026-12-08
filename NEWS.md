@@ -1,3 +1,15 @@
+poppr (development version)
+===========================
+
+BUG FIX
+-------
+
+* `nei.dist()` no longer returns a distance of 0 between populations that share
+  no alleles when the distance matrix has no positive finite values. These
+  infinite distances are now kept as `Inf` with a warning, and the warning for
+  the usual replacement now reports the value used (reported: @ReneMalenfant,
+  #273; fixed: @grunwald with Claude).
+
 poppr 2.9.8
 ===========
 
