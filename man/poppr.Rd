@@ -109,7 +109,11 @@ by the parameter \code{minsamp}).
 \item \strong{SE}: The standard error for the rarefaction analysis
 \item \strong{H}: Shannon-Weiner Diversity index
 \item \strong{G}: Stoddard and Taylor's Index
-\item \strong{lambda}: Simpson's index
+\item \strong{lambda}: Simpson's diversity index, \eqn{1 - \lambda}{1 - lambda},
+where \eqn{\lambda = \sum p_i^2}{lambda = sum(p^2)} is Simpson's index and
+\eqn{p_i}{p} are the MLG frequencies. Values range from 0 (one MLG) toward 1
+(many equally common MLGs). The column keeps the name "lambda" for
+backwards compatibility.
 \item \strong{E.5}: Evenness
 \item \strong{Hexp}: Nei's gene diversity (expected heterozygosity)
 \item \strong{Ia}: A numeric vector giving the value of the Index of Association for

@@ -119,7 +119,11 @@
 #' - **SE**: The standard error for the rarefaction analysis
 #' - **H**: Shannon-Weiner Diversity index
 #' - **G**: Stoddard and Taylor's Index
-#' - **lambda**: Simpson's index
+#' - **lambda**: Simpson's diversity index, \eqn{1 - \lambda}{1 - lambda},
+#'   where \eqn{\lambda = \sum p_i^2}{lambda = sum(p^2)} is Simpson's index and
+#'   \eqn{p_i}{p} are the MLG frequencies. Values range from 0 (one MLG) toward 1
+#'   (many equally common MLGs). The column keeps the name "lambda" for
+#'   backwards compatibility.
 #' - **E.5**: Evenness
 #' - **Hexp**: Nei's gene diversity (expected heterozygosity)
 #' - **Ia**: A numeric vector giving the value of the Index of Association for
@@ -1004,7 +1008,8 @@ pair_ia_internal <- function(
 #'
 #' @param index Which diversity index to use. Choices are
 #'
-#'  * `"simpson"` (Default) to give Simpson's index
+#'  * `"simpson"` (Default) to give Simpson's diversity index, 1 - Simpson's
+#'    index (reported as "1-D")
 #'  * `"shannon"` to give the Shannon-Wiener index
 #'  * `"invsimpson"` to give the Inverse Simpson's index aka the Stoddard and
 #'    Tayor index.
