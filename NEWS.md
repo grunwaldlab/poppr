@@ -20,6 +20,17 @@ BUG FIX
   where they mark ambiguous allele dosage (reported: @ReneMalenfant, #271;
   fixed: @grunwald with Claude).
 
+DOCUMENTATION
+-------------
+
+* The `lambda` column returned by `poppr()` and `diversity_stats()` is now
+  documented as what it is: Simpson's diversity index, 1 - lambda, where
+  lambda = sum(p^2) is Simpson's index. It was previously described as
+  Simpson's index itself, which reads diversity backwards. The values and the
+  column name are unchanged. The printed legend, the `locus_table()` and `mlg()`
+  help, and the poppr manual are updated to match (reported: @grunwald, #194;
+  fixed: @grunwald with Claude).
+
 MISC
 ----
 

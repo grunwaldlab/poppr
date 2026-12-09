@@ -100,8 +100,8 @@ an integer describing the number of multilocus genotypes observed.
 a matrix with columns indicating unique multilocus genotypes and rows
 indicating populations. This table can be used with the funciton
 \link{diversity_stats} to calculate the Shannon-Weaver index (H), Stoddart and
-Taylor's index (aka inverse Simpson's index; G), Simpson's index (lambda),
-and evenness (E5).
+Taylor's index (aka inverse Simpson's index; G), Simpson's diversity index
+(1 - Simpson's index; lambda), and evenness (E5).
 }
 
 \subsection{mlg.vector}{
