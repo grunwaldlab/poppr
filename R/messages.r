@@ -63,7 +63,7 @@ poppr_message <- function() {
     "SE      = Standard error of rarefaction analysis\n",
     "H       = Shannon-Wiener Index of MLG diversity\n",
     "G       = Stoddart and Taylor's Index of MLG diversity\n",
-    "lambda  = Simpson's index\n",
+    "lambda  = Simpson's diversity index (1 - Simpson's index)\n",
     "E.5     = Evenness\n",
     "Hexp    = Nei's 1978 expected heterozygosity\n",
     "Ia      = Index of association\n",

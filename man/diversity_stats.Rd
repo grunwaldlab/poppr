@@ -15,7 +15,8 @@ population (rows)}
 \item{G}{logical whether or not to calculate Stoddart and Taylor's index (aka
 inverse Simpson's index).}
 
-\item{lambda}{logical whether or not to calculate Simpson's index}
+\item{lambda}{logical whether or not to calculate Simpson's diversity index
+(1 - Simpson's index). The result is in the column "lambda".}
 
 \item{E5}{logical whether or not to calculate Evenness}
 
@@ -35,7 +36,10 @@ This function will calculate any diversity statistic for counts of
 multilocus genotypes per population. This does not count allelic diversity.
 The calculations of H, G, and lambda are all performed by
 \code{\link[vegan:diversity]{vegan::diversity()}}. E5 is calculated as \deqn{E_{5} =
-  \frac{(1/\lambda) - 1}{e^{H} - 1}}{(G - 1)/(exp(H) - 1)}.
+  \frac{(1/\lambda) - 1}{e^{H} - 1}}{(G - 1)/(exp(H) - 1)}, where
+\eqn{\lambda}{lambda} is Simpson's index, \eqn{\sum p_i^2}{sum(p^2)}. Note that
+the returned "lambda" column is Simpson's diversity index,
+\eqn{1 - \lambda}{1 - lambda}.
 }
 \examples{
 library(poppr)

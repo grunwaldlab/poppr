@@ -1103,3 +1103,17 @@ test_that("samp.ia works", {
 test_that("poppr_has_parallel returns something logical", {
   expect_is(poppr_has_parallel(), "logical")
 })
+
+test_that("lambda is Simpson's diversity index, 1 - sum(p^2)", {
+  # https://github.com/grunwaldlab/poppr/issues/194
+  z <- matrix(
+    c(5, 3, 2, 1, 1, 8),
+    nrow = 2,
+    byrow = TRUE,
+    dimnames = list(c("A", "B"), c("a", "b", "c"))
+  )
+  p <- z / rowSums(z)
+  res <- diversity_stats(z)
+  expect_equal(unname(res[, "lambda"]), unname(1 - rowSums(p^2)))
+  expect_equal(unname(res[, "G"]), unname(1 / rowSums(p^2)))
+})

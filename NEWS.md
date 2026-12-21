@@ -1,3 +1,50 @@
+poppr (development version)
+===========================
+
+BUG FIX
+-------
+
+* `nei.dist()` no longer returns a distance of 0 between populations that share
+  no alleles when the distance matrix has no positive finite values. These
+  infinite distances are now kept as `Inf` with a warning, and the warning for
+  the usual replacement now reports the value used (reported: @ReneMalenfant,
+  #273; fixed: @grunwald with Claude).
+* `psex()` with `method = "single"` now matches a named `G` to populations by
+  name. Before, `G` was matched by position in the population factor, so a
+  vector not in level order gave each population another population's value.
+  A named `G` that leaves out a population or repeats one is now an error
+  (reported: @ReneMalenfant, #272; fixed: @grunwald with Claude).
+* `locus_table()` and the `Hexp` column of `poppr()` no longer drop alleles
+  labelled with zeroes (e.g. "0") in haploid and diploid data, where they are
+  real alleles. Zero-labelled alleles are still removed from polyploid data,
+  where they mark ambiguous allele dosage (reported: @ReneMalenfant, #271;
+  fixed: @grunwald with Claude).
+
+DOCUMENTATION
+-------------
+
+* The `lambda` column returned by `poppr()` and `diversity_stats()` is now
+  documented as what it is: Simpson's diversity index, 1 - lambda, where
+  lambda = sum(p^2) is Simpson's index. It was previously described as
+  Simpson's index itself, which reads diversity backwards. The values and the
+  column name are unchanged. The printed legend, the `locus_table()` and `mlg()`
+  help, and the poppr manual are updated to match (reported: @grunwald, #194;
+  fixed: @grunwald with Claude).
+
+MISC
+----
+
+* compatibility fix for igraph 2.3: minimum spanning networks of data with a
+  single multilocus genotype (e.g. `bruvo.msn()` with a threshold that collapses
+  every genotype) no longer throw an error (fixed: @grunwald with Claude).
+* compatibility fix for dplyr 1.2: `mlg.table()` no longer has a fallback for
+  dplyr 0.5.0 and older, which used verbs such as `filter_()` that dplyr has
+  since removed. poppr now requires dplyr >= 0.7.0 (fixed: @grunwald with
+  Claude).
+* poppr no longer imports the deprecated `dplyr::progress_estimated()`, which
+  it stopped using when progress bars moved to {progressr} (fixed: @grunwald
+  with Claude).
+
 poppr 2.9.8
 ===========
 

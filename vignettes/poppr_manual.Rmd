@@ -322,7 +322,9 @@ The fields you see in the output include:
 
 -   `G -` Stoddart and Taylor"s Index of MLG diversity. [@Stoddart:1988]
 
--   `lambda -` Simpson"s index, $\lambda$.
+-   `lambda -` Simpson"s diversity index, $1 - \lambda$, where $\lambda = \sum p_i^2$
+    is Simpson"s index. 0 means a single MLG; values near 1 mean many
+    equally common MLGs.
 
 -   `E.5 -` Evenness, $E_5$.
     [@Pielou:1975][@Ludwig:1988][@Grunwald:2003]

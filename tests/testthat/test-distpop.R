@@ -15,6 +15,22 @@ test_that("dist.genpop matches distance", {
   expect_equivalent(as.vector(dist.genpop(nanpop, method = 5)), provesti)
 })
 
+test_that("nei.dist does not report populations sharing no alleles as identical", {
+  # https://github.com/grunwaldlab/poppr/issues/273
+  m <- rbind(A = c(1, 0), B = c(0, 1))
+  expect_warning(res <- as.matrix(nei.dist(m)), "left as Inf")
+  expect_equal(res["A", "B"], Inf)
+  expect_silent(nei.dist(m, warning = FALSE))
+})
+
+test_that("nei.dist replaces Inf with 10 times the largest finite distance", {
+  m <- rbind(A = c(1, 0, 0), B = c(0, 1, 0), C = c(0, 0.5, 0.5))
+  expect_warning(res <- as.matrix(nei.dist(m)), "replaced with")
+  expect_equal(res["A", "B"], 10 * res["B", "C"])
+  expect_equal(res["A", "C"], 10 * res["B", "C"])
+  expect_true(res["B", "C"] > 0)
+})
+
 test_that("aboot works with diss.dist", {
   data(nancycats, package = "adegenet")
   nan1 <- popsub(nancycats, 9)

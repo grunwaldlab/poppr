@@ -18,7 +18,8 @@ object.}
 
 \item{index}{Which diversity index to use. Choices are
 \itemize{
-\item \code{"simpson"} (Default) to give Simpson's index
+\item \code{"simpson"} (Default) to give Simpson's diversity index, 1 - Simpson's
+index (reported as "1-D")
 \item \code{"shannon"} to give the Shannon-Wiener index
 \item \code{"invsimpson"} to give the Inverse Simpson's index aka the Stoddard and
 Tayor index.

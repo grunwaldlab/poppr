@@ -196,8 +196,10 @@ msn_constructor <-
         mst <- add_tied_edges(mst, indist, tolerance = .Machine$double.eps^0.5)
       }
     } else {
-      # if there's only one clone
-      mst <- minimum.spanning.tree(g)
+      # if there's only one clone, the graph has no edges. Recent versions of
+      # igraph (>= 2.3) error when computing a weighted MST of a graph with no
+      # edges, and an MST of a single vertex needs no weights anyway.
+      mst <- minimum.spanning.tree(g, algorithm = "unweighted")
     }
 
     # Handling vertex labels --------------------------------------------------

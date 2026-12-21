@@ -38,7 +38,8 @@ size.}
 \item{G}{logical whether or not to calculate Stoddart and Taylor's index (aka
 inverse Simpson's index).}
 
-\item{lambda}{logical whether or not to calculate Simpson's index}
+\item{lambda}{logical whether or not to calculate Simpson's diversity index
+(1 - Simpson's index). The result is in the column "lambda".}
 
 \item{E5}{logical whether or not to calculate Evenness}
 
