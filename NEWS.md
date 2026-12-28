@@ -1,3 +1,14 @@
+poppr 2.9.9
+===========
+
+BUG FIX
+-------
+
+* `locus_table()` no longer drops zero-encoded alleles when allele names
+  represent minor allele frequency counts (i.e. where the allele names are
+  exclusively 0 and 1, as is the normal output of `vcfR::vcfR2genind()`).
+  (reported: @ReneMalenfant, #271; fixed: @zkamvar, #278)
+
 poppr 2.9.8
 ===========
 
