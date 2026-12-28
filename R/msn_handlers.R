@@ -197,7 +197,7 @@ msn_constructor <-
       }
     } else {
       # if there's only one clone
-      mst <- minimum.spanning.tree(g)
+      mst <- minimum.spanning.tree(g, algorithm = "unweighted")
     }
 
     # Handling vertex labels --------------------------------------------------
