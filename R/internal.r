@@ -1289,8 +1289,18 @@ locus_table_pegas <- function(
 # # get_hexp_from_loci
 #==============================================================================#
 remove_zeroes <- function(unique_types, type) {
+  # https://github.com/grunwaldlab/poppr/issues/271#issuecomment-7917681479
+  # If the alleles represent minor allele frequencies (that is, 0 or 1), then
+  # we should _not_ drop zero alleles because these are likely coming from vcfR.
+  allele_names <- names(unique_types)
+  maf_alleles <- type == "codom" &&
+    length(allele_names) == 2 &&
+    setequal(allele_names, c("0", "1"))
+  if (maf_alleles) {
+    return(unique_types)
+  }
   zero_names <- grep("^0+?$", names(unique_types))
-  if (length(zero_names) > 0 & type == "codom") {
+  if (length(zero_names) > 0 && type == "codom") {
     unique_types <- unique_types[-zero_names]
   }
   return(unique_types)

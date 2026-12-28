@@ -72,3 +72,35 @@ test_that("locus_table will accurately calculate Hexp", {
   expect_equivalent(lt_hap[1:8, "Hexp"], (6 / 5) * hs)
   expect_equivalent(lt_dip[1:8, "Hexp"], (12 / 11) * hs)
 })
+
+test_that("locus_table does not drop zeroes from MAF data", {
+  m1 <- matrix(
+    rep(c("0/0", "0/1", "0/1", "1/1"), 2),
+    ncol = 2,
+    dimnames = list(
+      paste0("Ind", 1:4),
+      c("Loc1", "Loc2")
+    )
+  )
+
+  m2 <- matrix(
+    rep(c("A/A", "A/C", "A/C", "C/C"), 2),
+    ncol = 2,
+    dimnames = dimnames(m1)
+  )
+
+  x1 <- df2genind(
+    m1,
+    sep = "/",
+    ploidy = 2,
+    NA.char = "NA"
+  )
+
+  x2 <- df2genind(
+    m2,
+    sep = "/",
+    ploidy = 2,
+    NA.char = "NA"
+  )
+  expect_equal(locus_table(x1), locus_table(x2))
+})
