@@ -33,7 +33,7 @@ jobs:
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
-      TINYTEX_INSTALLER: TinyTex
+      TINYTEX_INSTALLER: TinyTeX
 
     steps:
       - uses: actions/checkout@v4
