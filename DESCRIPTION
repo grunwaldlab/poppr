@@ -52,7 +52,7 @@ Imports:
     ade4,
     pegas,
     polysat,
-    dplyr (>= 0.4),
+    dplyr (>= 0.7.0),
     rlang,
     boot,
     shiny,
