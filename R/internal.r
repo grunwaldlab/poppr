@@ -1425,8 +1425,15 @@ infinite_vals_replacement <- function(D, warning) {
   if (warning) {
     warning("Infinite values detected.")
   }
-  maxval <- max(D[!D == Inf])
-  D[D == Inf] <- maxval * 10
+  finite_vals <- D[is.finite(D) & abs(D) > 0]
+  if (length(finite_vals) == 0) {
+    if (warning) {
+      warning("No finite values greater than zero.")
+    }
+    return(D)
+  }
+  maxval <- max(finite_vals)
+  D[is.infinite(D)] <- maxval * 10
   return(D)
 }
 

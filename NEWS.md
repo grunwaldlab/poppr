@@ -8,6 +8,9 @@ BUG FIX
   represent minor allele frequency counts (i.e. where the allele names are
   exclusively 0 and 1, as is the normal output of `vcfR::vcfR2genind()`).
   (reported: @ReneMalenfant, #271; fixed: @zkamvar, #278)
+* `nei.dist()` no longer replaces `Inf` values with 10x the largest observed
+  value for comparisons of populations that share no alleles in common
+  (reported: @ReneMalenfant, #273; fixed: @zkamvar, #281)
 
 poppr 2.9.8
 ===========
