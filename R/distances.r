@@ -249,7 +249,7 @@ nei.dist <- function(x, warning = TRUE) {
   IDMAT <- IDMAT / vec[col(IDMAT)]
   IDMAT <- IDMAT / vec[row(IDMAT)]
   D <- -log(IDMAT)
-  if (any(D %in% Inf)) {
+  if (any(is.infinite(D))) {
     D <- infinite_vals_replacement(D, warning)
   }
   D <- as.dist(D)

@@ -45,3 +45,22 @@ test_that("distances work with PA matrices", {
   expect_is(provesti.dist(Ath), "dist")
   expect_is(provesti.dist(tab(Ath)), "dist")
 })
+
+test_that("nei.dist does retains Inf if no populations share alleles", {
+  # https://github.com/grunwaldlab/poppr/issues/273
+  m <- rbind(A = c(1, 0), B = c(0, 1))
+  expect_warning(
+    res <- as.matrix(nei.dist(m)),
+    "No finite values greater than zero."
+  )
+  expect_equal(res["A", "B"], Inf)
+  expect_silent(nei.dist(m, warning = FALSE))
+})
+
+test_that("nei.dist replaces Inf with 10 times the largest finite distance", {
+  m <- rbind(A = c(2, 0, 0), B = c(0, 2, 0), C = c(0, 1, 1))
+  expect_warning(res <- as.matrix(nei.dist(m)), "Infinite values detected.")
+  expect_equal(res["A", "B"], 10 * res["B", "C"])
+  expect_equal(res["A", "C"], 10 * res["B", "C"])
+  expect_true(res["B", "C"] > 0)
+})
